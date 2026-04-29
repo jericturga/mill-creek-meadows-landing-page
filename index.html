@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mill Creek Meadows | Forrest Ridge Homes</title>
+  <style>
+    :root {
+      --navy: #142235;
+      --green: #4f6b3a;
+      --gold: #c9a86a;
+      --cream: #f6f1e8;
+      --soft: #faf8f3;
+      --text: #263238;
+      --muted: #667085;
+      --white: #ffffff;
+      --border: #e7dfd2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--soft);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy);
+      color: var(--white);
+      padding: 14px 0;
+      font-size: 14px;
+    }
+
+    .topbar .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .topbar span:last-child {
+      color: #e9d6a3;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(20, 34, 53, 0.72), rgba(20, 34, 53, 0.72)), url('Modern.png') center/cover no-repeat;
+      color: var(--white);
+      padding: 110px 0 90px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: #f0d48a;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 16px;
+      line-height: 1.12;
+      color: inherit;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 68px);
+      max-width: 820px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 4vw, 46px);
+      color: var(--navy);
+    }
+
+    h3 {
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 710px;
+      color: #f4f0e8;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 14px 24px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #3f572e;
+    }
+
+    .btn-secondary {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.55);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      padding: 30px;
+      border-radius: 22px;
+      box-shadow: 0 22px 70px rgba(0,0,0,0.22);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 4px;
+    }
+
+    .hero-card p {
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .quick-facts {
+      margin-top: -42px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .facts-grid {
+      background: var(--white);
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(20, 34, 53, 0.1);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .fact {
+      padding: 22px 18px;
+      border-right: 1px solid var(--border);
+    }
+
+    .fact:last-child {
+      border-right: 0;
+    }
+
+    .fact span {
+      display: block;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .fact strong {
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-intro {
+      max-width: 780px;
+      margin-bottom: 34px;
+    }
+
+    .section-intro p {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(20, 34, 53, 0.06);
+    }
+
+    .panel ul {
+      margin: 20px 0 0;
+      padding-left: 20px;
+    }
+
+    .panel li {
+      margin-bottom: 10px;
+    }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .plan-card {
+      background: var(--white);
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(20, 34, 53, 0.08);
+    }
+
+    .plan-card .content {
+      padding: 28px;
+    }
+
+    .plan-card p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .floorplan {
+      border-top: 1px solid var(--border);
+      background: var(--cream);
+      padding: 16px;
+    }
+
+    .map-section {
+      background: var(--cream);
+    }
+
+    .map-card {
+      background: var(--white);
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 52px rgba(20, 34, 53, 0.08);
+    }
+
+    .map-card .content {
+      padding: 28px;
+    }
+
+    .wow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .wow-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 14px 34px rgba(20, 34, 53, 0.06);
+    }
+
+    .wow-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .wow-card ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .wow-card li {
+      margin-bottom: 9px;
+    }
+
+    .location {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .location h2,
+    .location h3 {
+      color: var(--white);
+    }
+
+    .location p {
+      color: #d8e0ea;
+    }
+
+    .form-section {
+      background: var(--soft);
+    }
+
+    .form-wrap {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .form-card {
+      background: var(--white);
+      border-radius: 26px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 46px rgba(20, 34, 53, 0.08);
+    }
+
+    .form-placeholder {
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      background: #fffaf0;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      border: 1px solid #d8d0c2;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      background: var(--white);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .faq-item h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .final-cta {
+      background: linear-gradient(rgba(20, 34, 53, 0.86), rgba(20, 34, 53, 0.86)), url('NW.png') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      color: var(--white);
+    }
+
+    .final-cta p {
+      color: #e5e9ef;
+      max-width: 720px;
+      margin: 0 auto 28px;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #0d1724;
+      color: #b9c1cc;
+      padding: 28px 0;
+      font-size: 14px;
+    }
+
+    footer .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .split,
+      .plans-grid,
+      .form-wrap,
+      .wow-grid,
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .facts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .fact {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar .container {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .hero {
+        padding: 80px 0 70px;
+      }
+
+      section {
+        padding: 58px 0;
+      }
+
+      .facts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .fact {
+        border-right: 0;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">Forrest Ridge Homes</div>
+      <span>Mill Creek Meadows | Woodburn, Oregon</span>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Mill Creek Meadows</span>
+        <h1>New Construction in Woodburn Starting at $399,999</h1>
+        <p>Energy-efficient new construction with two flexible floor plans designed for how people actually live.</p>
+        <div class="cta-row">
+          <a href="#lead-form" class="btn btn-primary">Get Floor Plans</a>
+          <a href="#plans" class="btn btn-secondary">View Plan Types</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <strong>20 Units</strong>
+        <p>Residential duplex development across 10 lots in Woodburn, Oregon.</p>
+        <hr style="border:0;border-top:1px solid #e5ded3;margin:22px 0;" />
+        <strong>2 Plan Types</strong>
+        <p>Two distinct plan types with practical layouts and modern construction standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="quick-facts">
+    <div class="container">
+      <div class="facts-grid">
+        <div class="fact"><span>Community</span><strong>Mill Creek Meadows</strong></div>
+        <div class="fact"><span>Location</span><strong>Woodburn, Oregon</strong></div>
+        <div class="fact"><span>Type</span><strong>Residential duplex development</strong></div>
+        <div class="fact"><span>Units</span><strong>20 duplexes across 10 lots</strong></div>
+        <div class="fact"><span>Price Point</span><strong>Starting at $399,999</strong></div>
+        <div class="fact"><span>Positioning</span><strong>Affordable, energy-efficient new construction</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="container split">
+      <div class="section-intro">
+        <span class="eyebrow" style="color: var(--green);">Affordable Quality</span>
+        <h2>Affordable New Construction Without Premium Pricing</h2>
+        <p>Mill Creek Meadows leads with value and smart building. This community is positioned around affordability, energy efficiency, and a practical path into new construction in Oregon’s mid-Willamette Valley.</p>
+      </div>
+      <div class="panel">
+        <h3>Core Message Framework</h3>
+        <ul>
+          <li>New construction in Woodburn starting at $399,999.</li>
+          <li>Energy-efficient construction that lowers monthly costs.</li>
+          <li>Family-owned builder with a quality track record.</li>
+          <li>Two flexible floor plans designed for how people actually live.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="background: #fff;">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow" style="color: var(--green);">Floor Plans</span>
+        <h2>Two Flexible Floor Plans Designed for Real Life</h2>
+        <p>Explore two distinct plan types with open living spaces, covered outdoor areas, attached garages, and practical bedroom layouts.</p>
+      </div>
+
+      <div class="plans-grid">
+        <article class="plan-card">
+          <img src="Modern.png" alt="Modern exterior rendering for Mill Creek Meadows" />
+          <div class="content">
+            <h3>Modern Plan</h3>
+            <p>A clean, modern exterior style with a practical duplex layout designed for everyday living.</p>
+            <a href="#lead-form" class="btn btn-primary">Get This Floor Plan</a>
+          </div>
+          <div class="floorplan">
+            <img src="Modern Floorplan.png" alt="Modern floor plan for Mill Creek Meadows" />
+          </div>
+        </article>
+
+        <article class="plan-card">
+          <img src="NW.png" alt="Northwest exterior rendering for Mill Creek Meadows" />
+          <div class="content">
+            <h3>Northwest Plan</h3>
+            <p>A Northwest-inspired exterior style with efficient construction and a flexible interior layout.</p>
+            <a href="#lead-form" class="btn btn-primary">Get This Floor Plan</a>
+          </div>
+          <div class="floorplan">
+            <img src="NW Floorplan.png" alt="Northwest floor plan for Mill Creek Meadows" />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow" style="color: var(--green);">Community Layout</span>
+        <h2>See the Mill Creek Meadows Community Layout</h2>
+        <p>Review the community layout and see how this Woodburn development is planned across its duplex lots.</p>
+      </div>
+      <div class="map-card">
+        <img src="Mill Creek Map.png" alt="Mill Creek Meadows community map" />
+        <div class="content">
+          <h3>Mill Creek Meadows Site Plan</h3>
+          <p>Community map shown for planning and preview purposes. Final availability, pricing, and lot details are subject to change.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow" style="color: var(--green);">Energy Efficiency</span>
+        <h2>Built Smarter for Comfort, Efficiency, and Everyday Value</h2>
+        <p>Mill Creek Meadows is built around energy-efficient construction, lower monthly costs, and quality details that support long-term comfort.</p>
+      </div>
+
+      <div class="wow-grid">
+        <div class="wow-card">
+          <h3>Comfort</h3>
+          <ul>
+            <li>Cleaner air</li>
+            <li>Air conditioning</li>
+            <li>Quiet floor system</li>
+            <li>Enviro Dry</li>
+          </ul>
+        </div>
+        <div class="wow-card">
+          <h3>Efficiency</h3>
+          <ul>
+            <li>Energy Trust Home with EPS rating</li>
+            <li>Low energy bills</li>
+            <li>High efficiency inverter heat pump / gas furnace</li>
+            <li>Above code insulation</li>
+            <li>Sealed duct work</li>
+            <li>LED lighting</li>
+            <li>High performance windows</li>
+            <li>High efficiency appliances</li>
+          </ul>
+        </div>
+        <div class="wow-card">
+          <h3>Quality Build</h3>
+          <ul>
+            <li>Advanced framing techniques</li>
+            <li>Upgraded painting</li>
+            <li>1 year builder’s warranty</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="location">
+    <div class="container split">
+      <div>
+        <span class="eyebrow">Woodburn / Mid-Willamette Valley</span>
+        <h2>A New Home Community in Woodburn, Oregon</h2>
+        <p>Mill Creek Meadows is positioned for buyers seeking affordable new construction in Oregon’s mid-Willamette Valley, including Woodburn, Salem, Silverton, Mt. Angel, Hubbard, and the Canby corridor.</p>
+      </div>
+      <div class="panel" style="background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16);">
+        <h3>Built by Forrest Ridge Homes</h3>
+        <p>The Details Make the Difference. Forrest Ridge Homes brings a quality track record, thoughtful layouts, and a detail-focused approach to Mill Creek Meadows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="lead-form">
+    <div class="container form-wrap">
+      <div>
+        <span class="eyebrow" style="color: var(--green);">Get Updates</span>
+        <h2>Get Floor Plans and Availability Updates</h2>
+        <p>Fill out the form and the sales team can send floor plan details, pricing updates, and next steps for Mill Creek Meadows.</p>
+        <p><strong>Sales contact:</strong> Stephanie Peck</p>
+      </div>
+
+      <div class="form-card">
+        <h3>Wix Form Placeholder</h3>
+        <p style="color: var(--muted); margin-top: -6px;">Replace this section with the live Wix form on the published page.</p>
+        <div class="form-placeholder">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" placeholder="First name" />
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Last name" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" placeholder="Email address" />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" placeholder="Phone number" />
+          </div>
+          <div class="field">
+            <label>Timeline</label>
+            <select>
+              <option>0-3 months</option>
+              <option>3-6 months</option>
+              <option>6-12+ months</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" style="width:100%; border:0; cursor:pointer;">Send Me the Floor Plans</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: #fff;">
+    <div class="container">
+      <div class="section-intro">
+        <span class="eyebrow" style="color: var(--green);">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>Where is Mill Creek Meadows located?</h3>
+          <p>Mill Creek Meadows is located in Woodburn, Oregon.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What type of homes are available?</h3>
+          <p>This is a residential duplex development with 20 duplexes across 10 lots.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is the price point?</h3>
+          <p>Pricing starts at $399,999. Final pricing and availability are subject to change.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are there different floor plans?</h3>
+          <p>Yes. Mill Creek Meadows includes two distinct plan types.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Are the homes energy efficient?</h3>
+          <p>Yes. The campaign positioning focuses on affordable, energy-efficient new construction.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I get more information?</h3>
+          <p>Submit the form to request floor plans, pricing updates, and next steps.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="container">
+      <h2>Ready to Explore Mill Creek Meadows?</h2>
+      <p>Get the floor plans, availability updates, and next steps for this new Woodburn community by Forrest Ridge Homes.</p>
+      <div class="cta-row" style="justify-content:center;">
+        <a href="#lead-form" class="btn btn-primary">Get Floor Plans</a>
+        <a href="#plans" class="btn btn-secondary">View Plan Types</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <span>© Forrest Ridge Homes. Mill Creek Meadows.</span>
+      <span>Pricing, availability, renderings, and details are subject to change.</span>
+    </div>
+  </footer>
+</body>
+</html>
